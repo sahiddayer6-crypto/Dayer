@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MOHAMMED  SHAHID DAYER  RESTAURANT</title>
+  <style>
+    /* Root colors */
+    :root {
+      --gold: #d4af37;
+      --dark-bg: #0b0b0b;
+      --light-bg: #1c1c1c;
+      --text-light: #fff;
+      --muted: #cfcfcf;
+    }
+
+    /* Reset & Base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: var(--dark-bg);
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul { list-style: none; }
+
+    /* Header */
+    header {
+      background: var(--light-bg);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--gold);
+    }
+
+    nav ul {
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li a:hover {
+      color: var(--gold);
+    }
+
+    /* Hamburger Menu */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .hamburger div {
+      width: 25px;
+      height: 3px;
+      background: var(--text-light);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: url('https://images.unsplash.com/photo-1543353071-087092ec393a?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+    }
+
+    .hero-content {
+      position: relative;
+      color: var(--text-light);
+      padding: 0 20px;
+    }
+
+    .hero-content h1 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      color: var(--gold);
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+    }
+
+    .hero-content a {
+      padding: 10px 25px;
+      background: var(--gold);
+      color: #000;
+      font-weight: bold;
+      border-radius: 5px;
+    }
+
+    /* Sections */
+    section {
+      padding: 60px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      color: var(--gold);
+      margin-bottom: 40px;
+    }
+
+    /* Menu Cards */
+    .menu-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .menu-card {
+      background: var(--light-bg);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+
+    .menu-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .menu-card h3 {
+      color: var(--gold);
+      margin: 10px;
+    }
+
+    .menu-card p {
+      color: var(--muted);
+      margin: 10px;
+    }
+
+    .menu-card .price {
+      margin: 10px;
+      font-weight: bold;
+      color: #f44336;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-5px);
+    }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+      gap: 15px;
+    }
+
+    .gal-item {
+      text-align: center;
+    }
+
+    .gal-item img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .gal-title {
+      margin-top: 8px;
+      color: var(--gold);
+      font-weight: bold;
+      font-size: 1rem;
+    }
+
+    /* Forms */
+    form {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input, textarea, select, button {
+      padding: 10px;
+      border-radius: 5px;
+      border: none;
+      font-size: 1rem;
+    }
+
+    input, textarea, select {
+      background: var(--light-bg);
+      color: var(--text-light);
+    }
+
+    button {
+      background: var(--gold);
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* About Section */
+    .about-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .about-container img {
+      max-width: 400px;
+      border-radius: 10px;
+    }
+
+    .about-container div {
+      max-width: 500px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: var(--light-bg);
+      color: var(--gold);
+    }
+
+    /* Responsive */
+    @media(max-width:768px){
+      nav ul {
+        display: none;
+        flex-direction: column;
+        background: var(--light-bg);
+        position: absolute;
+        top: 60px;
+        right: 20px;
+        padding: 10px;
+        border-radius: 10px;
+      }
+
+      nav ul.show {
+        display: flex;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">MOHAMMED  SHAHID DAYER  RESTAURANT</div>
+    <nav>
+      <ul id="nav-links">
+
+        <!-- Corrected Order -->
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reservation">Reservation</a></li>
+        <li><a href="#contact">Contact</a></li>
+
+      </ul>
+    </nav>
+
+    <div class="hamburger" id="hamburger">
+      <div></div><div></div><div></div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <h1>Welcome to MD Shahid Dayer Restaurant</h1>
+      <p>Delicious food • Great ambience • Best service</p>
+      <a href="#menu">Explore Menu</a>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <h2 class="section-title">About Us</h2>
+    <div class="about-container">
+      <div>
+        <p>Shahid Dayer Restaurant is known for authentic taste, fresh ingredients & premium hospitality.</p>
+        <ul>
+          <li>Fresh Ingredients</li>
+          <li>Traditional & Fusion Recipes</li>
+          <li>Catering & Party Orders</li>
+        </ul>
+      </div>
+      <img src="C:\Users\Junaid\Desktop\pro\RESTAURANT\M78.jpg">
+    </div>
+  </section>
+
+  <!-- Menu Section -->
+  <section id="menu">
+    <h2 class="section-title">Chef's Specials</h2>
+    <div class="menu-container">
+
+      <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1543353071-087092ec393a?auto=format&fit=crop&w=1200&q=80">
+        <h3>Chicken Biryani</h3>
+        <p>Aromatic Hyderabadi biryani with tender chicken.</p>
+        <div class="price">₹249</div>
+      </div>
+
+      <div class="menu-card">
+        <img src="C:\Users\Junaid\Desktop\pro\RESTAURANT\tandori chikan.jpg">
+        <h3>Tandoori Chicken</h3>
+        <p>Smoky charcoal-grilled tandoori chicken.</p>
+        <div class="price">₹399</div>
+      </div>
+
+      <div class="menu-card">
+        <img src="C:\Users\Junaid\Desktop\pro\RESTAURANT\sahi panner.jpg">
+        <h3>Paneer Butter Masala</h3>
+        <p>Creamy rich Punjabi gravy with soft paneer.</p>
+        <div class="price">₹229</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="gallery">
+    <h2 class="section-title">Gallery</h2>
+    <div class="gallery">
+
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&q=80">
+        <p class="gal-title">Restaurant Interior</p>
+      </div>
+
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80">
+        <p class="gal-title">Delicious Steak</p>
+      </div>
+
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1543353071-087092ec393a?auto=format&fit=crop&w=800&q=80">
+        <p class="gal-title">Special Biryani</p>
+      </div>
+
+      <div class="gal-item">
+        <img src="C:\Users\Junaid\Desktop\pro\RESTAURANT\tandori chikan.jpg">
+        <p class="gal-title">Tandoori Chicken</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Reservation Section -->
+  <section id="reservation">
+    <h2 class="section-title">Table Reservation</h2>
+    <form>
+      <input type="text" placeholder="Full Name" required>
+      <input type="tel" placeholder="Phone Number" required>
+      <input type="date" required>
+      <input type="time" required>
+      <select required>
+        <option value="">Select Guests</option>
+        <option>1 Person</option>
+        <option>2 Persons</option>
+        <option>3 Persons</option>
+        <option>4 Persons</option>
+        <option>5+ Persons</option>
+      </select>
+      <textarea placeholder="Special Requests (optional)"></textarea>
+      <button type="submit">Book Table</button>
+    </form>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2 class="section-title">Contact Us</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Email" required>
+      <textarea placeholder="Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    © 2025 Shahid Dayer Restaurant
+  </footer>
+
+  <!-- JS for Mobile Menu -->
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('nav-links');
+
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('show');
+    });
+  </script>
+
+</body>
+</html>
